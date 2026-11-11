@@ -1,0 +1,84 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { getWorkByTab } from '../lib/work';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+const tabs = await getWorkByTab();
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{t('work.eyebrow')}</p>
+      <h2 id="work-title">{t('work.title')}</h2>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label={t('work.tabs')}>
+        {tabs.map((tab, i) => (
+          <button class="tabs__tab" role="tab" type="button" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            {tab.label}<span class="tabs__count">{tab.items.length}</span>
+          </button>
+        ))}
+      </div>
+      {tabs.map((tab) => (
+        <div class="tabs__panel" role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} tabindex="-1">
+          <ul class="grid">
+            {tab.items.map((p) => <ProjectCard project={p} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Tabs: click or arrow keys switch panels; the URL hash (#work-roblox) opens a tab directly.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        select(tab);
+        history.replaceState(null, '', `#work-${tab.id.replace('tab-', '')}`);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (to >= 0) { e.preventDefault(); select(tabs[to], true); }
+      });
+    });
+    const fromHash = location.hash.match(/^#work-(.+)$/);
+    const start = fromHash && tabs.find((t) => t.id === `tab-${fromHash[1]}`);
+    // without script every panel stays visible; with it, one at a time
+    select(start || tabs[0]);
+    if (start) document.getElementById('work')?.scrollIntoView();
+  }
+</script>
+
+<style>
+  .tabs__list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; padding: 6px; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .tabs__tab {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0;
+    background: transparent; color: var(--muted); font-weight: 500; cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .tabs__tab:hover { color: var(--fg); }
+  .tabs__tab[aria-selected='true'] { background: var(--accent-strong); color: var(--on-accent); }
+  .tabs__count { font: 500 0.75rem/1 var(--font-mono); padding: 4px 7px; border-radius: 999px; background: rgb(255 255 255 / 0.08); }
+  .tabs__tab[aria-selected='true'] .tabs__count { background: rgb(22 5 28 / 0.18); }
+  .tabs__panel:focus-visible { outline-offset: 8px; }
+  @media (max-width: 560px) {
+    .tabs__list { width: 100%; border-radius: 18px; }
+    .tabs__tab { flex: 1 1 100%; justify-content: space-between; border-radius: 12px; }
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+</style>

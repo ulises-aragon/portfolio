@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+const links = [
+  { href: '/#work', label: t('nav.work') },
+  { href: '/#about', label: t('nav.about') },
+  { href: '/#skills', label: t('nav.skills') },
+  { href: '/#contact', label: t('nav.contact') },
+];
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <nav aria-label="Main">
+      <ul class="nav__links" id="nav-links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="/#contact">{t('nav.cta')}</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label={t('nav.open')} data-label-open={t('nav.open')} data-label-close={t('nav.close')}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.nav__toggle');
+  const setOpen = (open: boolean) => {
+    nav?.classList.toggle('is-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen)!);
+  };
+  toggle?.addEventListener('click', () => setOpen(!nav?.classList.contains('is-open')));
+  nav?.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: rgb(10 7 18 / 0.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav__bar { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .nav__logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.0625rem; text-decoration: none; margin-right: auto; min-height: 44px; }
+  .nav__mark { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #f5d0fe, var(--accent-strong) 45%, #581c87 100%); box-shadow: 0 0 14px var(--glow); }
+  .nav__links { display: flex; gap: 28px; }
+  .nav__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color var(--t-fast) var(--ease); }
+  .nav__links a:hover { color: var(--fg); }
+  .nav__cta { min-height: 42px; padding: 0 18px; }
+  .nav__toggle { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; place-items: center; }
+  .nav__toggle svg { margin: auto; }
+
+  @media (max-width: 760px) {
+    .nav__bar { gap: 12px; }
+    .nav__toggle { display: grid; }
+    .nav__cta { display: none; }
+    .nav__links { display: none; }
+    .nav.is-open .nav__links {
+      display: grid; gap: 4px; position: absolute; left: 0; right: 0; top: var(--nav-h);
+      padding: 12px var(--gutter) 20px; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .nav.is-open .nav__links a { font-size: 1.125rem; color: var(--fg); min-height: 52px; }
+  }
+</style>

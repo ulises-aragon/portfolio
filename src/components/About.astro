@@ -1,0 +1,27 @@
+---
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+---
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <div class="section-head">
+      <p class="eyebrow">{t('about.eyebrow')}</p>
+      <h2 id="about-title">{t('about.title')}</h2>
+    </div>
+    <div class="about__text">
+      <p>{t('about.p1')}</p>
+      <p>{t('about.p2')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: linear-gradient(180deg, transparent, var(--bg-2) 20%, var(--bg-2) 80%, transparent); }
+  .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 6vw, 96px); align-items: start; }
+  .about__grid .section-head { margin-bottom: 0; }
+  .about__text { display: grid; gap: 18px; font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
+  .about__text p:first-child { color: var(--fg); }
+  .about__langs { display: flex; align-items: center; gap: 10px; color: var(--fg); }
+  .about__langs svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.6; }
+  @media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,84 @@
+---
+import { skills } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap skills__head">
+    <div class="section-head">
+      <p class="eyebrow">{t('skills.eyebrow')}</p>
+      <h2 id="skills-title">{t('skills.title')}</h2>
+      <p class="muted skills__lead">{t('skills.lead')}</p>
+    </div>
+    <button class="btn btn--ghost skills__pause" type="button" aria-pressed="false" data-marquee-toggle data-label-pause={t('motion.pause')} data-label-play={t('motion.play')}>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19 12z" fill="currentColor" /></svg>
+      <span data-label>{t('motion.pause')}</span>
+    </button>
+  </div>
+
+  <div class="marquee" data-marquee>
+    <div class="marquee__track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee__list" aria-label={copy === 0 ? t('skills.list') : undefined} aria-hidden={copy === 1 ? 'true' : undefined}>
+          {skills.map((s) => (
+            <li class="tool">
+              {s.icon
+                ? <span class="tool__icon"><img src={`/media/icons/${s.icon}`} alt="" width="28" height="28" /></span>
+                : <span class="tool__icon tool__icon--text" aria-hidden="true">{s.name.replace(/[^A-Za-z]/g, '').slice(0, 2)}</span>}
+              <span class="tool__name">{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]')) {
+    const marquee = btn.closest('section')!.querySelector<HTMLElement>('[data-marquee]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+    btn.addEventListener('click', () => {
+      const paused = marquee.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      label.textContent = (paused ? btn.dataset.labelPlay : btn.dataset.labelPause)!;
+    });
+  }
+</script>
+
+<style>
+  .skills__head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .skills__head .section-head { margin-bottom: 0; }
+  .skills__lead { font-size: 1.125rem; }
+  .skills__pause { min-height: 44px; padding: 0 16px; }
+  .skills__pause svg { width: 16px; height: 16px; }
+  .skills__pause .i-play, .skills__pause[aria-pressed='true'] .i-pause { display: none; }
+  .skills__pause[aria-pressed='true'] .i-play { display: block; }
+
+  .marquee {
+    margin-top: 40px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+  .marquee.is-paused .marquee__track { animation-play-state: paused; }
+  .marquee__list { display: flex; gap: 16px; padding-right: 16px; }
+  .tool {
+    display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 14px;
+    border-radius: 999px; background: var(--card); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .tool__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f8f4fc; flex: none; }
+  .tool__icon img { width: 26px; height: 26px; object-fit: contain; }
+  .tool__icon--text { background: linear-gradient(135deg, var(--accent-strong), var(--purple)); color: var(--on-accent); font: 600 0.875rem/1 var(--font-mono); }
+  .tool__name { font-weight: 500; font-size: 1.0625rem; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* reduced motion: no scrolling; the list wraps and the copy and the pause button go */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .marquee__track { animation: none; width: auto; }
+    .marquee__list { flex-wrap: wrap; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding: 0; }
+    .marquee__list[aria-hidden='true'], .skills__pause { display: none; }
+  }
+</style>

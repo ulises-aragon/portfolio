@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WorkTabs from '../components/WorkTabs.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Base title={t('meta.title')} description={t('meta.description')}>
+  <Hero />
+  <About />
+  <Skills />
+  <WorkTabs />
+  <Contact />
+</Base>

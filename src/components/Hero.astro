@@ -1,0 +1,188 @@
+---
+import { heroPlanet, skills } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+
+// The small planets: the skills marked `orbit: true`, three to a ring; each ring turns at its own speed.
+const orbiting = skills.filter((s) => s.orbit).slice(0, 12);
+const rings = [0.3, 0.4, 0.49];        // radius as a share of the scene's width
+const speeds = [30, 42, 56];           // seconds per turn
+const planets = orbiting.map((skill, i) => {
+  const ring = i % rings.length;
+  const onRing = orbiting.filter((_, j) => j % rings.length === ring).length;
+  const slot = Math.floor(i / rings.length);
+  return {
+    skill,
+    style: `--r: ${rings[ring]}; --a: ${Math.round((360 / onRing) * slot + ring * 47)}deg; --dur: ${speeds[ring]}s;`,
+    size: ring === 0 ? 'sm' : ring === 1 ? 'md' : 'lg',
+  };
+});
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">Ulises Aragon</p>
+      <h1 id="hero-title">{t('hero.role')}</h1>
+      <p class="hero__lead">{t('hero.lead')}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#work">{t('hero.work')}</a>
+        <a class="btn btn--ghost" href="#contact">{t('hero.contact')}</a>
+      </div>
+    </div>
+
+    <div class="orbit">
+      <span class="orbit__glow" aria-hidden="true"></span>
+      <div class="orbit__tilt">
+        <div class="orbit__plane">
+          {rings.map((r) => <span class="orbit__ring" style={`--r: ${r}`} aria-hidden="true" />)}
+          <div class="orbit__core">
+            {heroPlanet.image
+              ? <img src={heroPlanet.image} alt={heroPlanet.alt} />
+              : <span class="orbit__core-surface" aria-hidden="true" />}
+          </div>
+          <ul class="orbit__planets" aria-label={t('hero.skills')}>
+            {planets.map(({ skill, style, size }) => (
+              <li class="orbit__arm" style={style}>
+                <span class:list={['orbit__planet', `orbit__planet--${size}`]}>
+                  <span class="orbit__body" aria-hidden="true">
+                    {skill.icon
+                      ? <img src={`/media/icons/${skill.icon}`} alt="" width="40" height="40" />
+                      : <span class="orbit__text">{skill.name.slice(0, 2)}</span>}
+                  </span>
+                  <span class="orbit__label">{skill.name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <button class="orbit__pause" type="button" aria-pressed="false" aria-label={t('motion.pauseOrbit')} data-label-pause={t('motion.pauseOrbit')} data-label-play={t('motion.playOrbit')}>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19 12z" fill="currentColor" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.orbit__pause')) {
+    const orbit = btn.closest('.orbit')!;
+    btn.addEventListener('click', () => {
+      const paused = orbit.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause)!);
+    });
+  }
+</script>
+
+<style>
+  .hero { position: relative; padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px); overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; min-height: calc(100svh - var(--nav-h) - 140px); }
+  .hero__text { display: grid; gap: 20px; position: relative; z-index: 2; }
+  .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+  .hero__lead { font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--muted); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  /* --- the orbit: a flat plane tilted back in 3D; planets turn in it and always face the viewer --- */
+  .orbit {
+    --size: min(640px, 92vw);
+    --tilt-x: 72deg;     /* how far the plane leans back */
+    --tilt-z: -14deg;    /* the slant of the whole system */
+    width: var(--size); aspect-ratio: 1; justify-self: center; position: relative;
+    perspective: 1400px;
+  }
+  .orbit__tilt, .orbit__plane, .orbit__planets, .orbit__arm { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .orbit__tilt { transform: rotateZ(var(--tilt-z)); }
+  .orbit__plane { transform: rotateX(var(--tilt-x)); }
+
+  .orbit__ring {
+    position: absolute; left: 50%; top: 50%;
+    width: calc(var(--size) * var(--r) * 2); aspect-ratio: 1; translate: -50% -50%;
+    border-radius: 50%; border: 1px solid rgb(232 121 249 / 0.32);
+  }
+
+  /* the big planet stands upright in the middle */
+  .orbit__core {
+    position: absolute; left: 50%; top: 50%;
+    width: calc(var(--size) * 0.34); aspect-ratio: 1; margin: calc(var(--size) * -0.17) 0 0 calc(var(--size) * -0.17);
+    border-radius: 50%; overflow: hidden;
+    transform: rotateZ(calc(-1 * var(--tilt-z))) rotateX(calc(-1 * var(--tilt-x)));
+    transform-origin: 50% 50%;
+  }
+  /* the core's glow sits on a flat layer behind the 3D scene (shadows on 3D-transformed boxes draw as dark plates) */
+  .orbit__glow { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgb(217 70 239 / 0.38), rgb(168 85 247 / 0.14) 45%, transparent 70%); pointer-events: none; }
+  .orbit__core img { width: 100%; height: 100%; object-fit: cover; }
+  .orbit__core-surface {
+    position: absolute; inset: 0; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.55), transparent 22%),
+      repeating-linear-gradient(-18deg, transparent 0 18px, rgb(88 28 135 / 0.25) 18px 30px),
+      radial-gradient(circle at 35% 35%, #f0abfc 0%, #d946ef 32%, #7e22ce 64%, #2e1065 100%);
+  }
+  .orbit__core-surface::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 75%, rgb(10 7 18 / 0.7), transparent 60%); }
+
+  /* each arm turns around the centre; its planet is pushed out by --r and turned back to face us */
+  .orbit__arm { list-style: none; transform: rotateZ(var(--a)); animation: orbit-arm var(--dur) linear infinite; }
+  .orbit__planet {
+    --s: 64px;
+    position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    display: block; border-radius: 50%;
+    transform: translateX(calc(var(--size) * var(--r))) rotateZ(calc(-1 * var(--a))) rotateX(calc(-1 * var(--tilt-x))) rotateZ(calc(-1 * var(--tilt-z)));
+    animation: orbit-face var(--dur) linear infinite;
+  }
+  .orbit__planet--sm { --s: 54px; }
+  .orbit__planet--md { --s: 62px; }
+  .orbit__planet--lg { --s: 70px; }
+  .orbit__body {
+    position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+    background: radial-gradient(circle at 34% 30%, #ffffff, #f3e8ff 55%, #d8b4fe);
+    border: 2px solid rgb(240 171 252 / 0.6);
+    transition: border-color var(--t-med) var(--ease), scale var(--t-med) var(--ease);
+  }
+  .orbit__body img { width: 54%; height: 54%; object-fit: contain; }
+  .orbit__text { font: 600 1rem/1 var(--font-mono); color: #3b0764; }
+  .orbit__body::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 74% 80%, rgb(59 7 100 / 0.35), transparent 60%); }
+  .orbit__label {
+    position: absolute; left: 50%; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap;
+    padding: 6px 10px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line-strong);
+    font-size: 0.875rem; font-weight: 500; color: var(--fg);
+    opacity: 0; transition: opacity var(--t-fast) var(--ease); pointer-events: none;
+  }
+  .orbit__planet:hover .orbit__body { scale: 1.1; border-color: var(--accent); }
+  .orbit__planet:hover .orbit__label { opacity: 1; }
+
+  /* the pause button: motion that runs past 5 seconds can be stopped */
+  .orbit.is-paused :is(.orbit__arm, .orbit__planet) { animation-play-state: paused; }
+  .orbit__pause {
+    position: absolute; right: 6%; bottom: 22%; z-index: 3; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer; color: var(--muted);
+    background: rgb(23 17 40 / 0.8); border: 1px solid var(--line-strong);
+    transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .orbit__pause:hover { color: var(--fg); border-color: var(--accent); }
+  .orbit__pause svg { width: 16px; height: 16px; }
+  .orbit__pause .i-play, .orbit__pause[aria-pressed='true'] .i-pause { display: none; }
+  .orbit__pause[aria-pressed='true'] .i-play { display: block; }
+
+  @keyframes orbit-arm {
+    from { transform: rotateZ(var(--a)); }
+    to { transform: rotateZ(calc(var(--a) + 360deg)); }
+  }
+  @keyframes orbit-face {
+    from { transform: translateX(calc(var(--size) * var(--r))) rotateZ(calc(-1 * var(--a))) rotateX(calc(-1 * var(--tilt-x))) rotateZ(calc(-1 * var(--tilt-z))); }
+    to { transform: translateX(calc(var(--size) * var(--r))) rotateZ(calc(-1 * var(--a) - 360deg)) rotateX(calc(-1 * var(--tilt-x))) rotateZ(calc(-1 * var(--tilt-z))); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit__arm, .orbit__planet { animation: none; }
+    .orbit__pause { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; min-height: 0; gap: 8px; }
+    .orbit { --size: min(560px, 100vw - 2 * var(--gutter)); margin-top: -8%; margin-bottom: -10%; }
+    .orbit__planet--sm { --s: 40px; } .orbit__planet--md { --s: 46px; } .orbit__planet--lg { --s: 52px; }
+  }
+  @media (max-width: 480px) {
+    .hero__actions .btn { flex: 1 1 100%; }
+  }
+</style>

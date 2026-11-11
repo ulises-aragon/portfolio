@@ -1,0 +1,64 @@
+---
+import DiscordButton from './DiscordButton.astro';
+import Plane from './Plane.astro';
+import { site } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+---
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__box">
+    <div>
+      <p class="eyebrow">{t('contact.eyebrow')}</p>
+      <h2 id="contact-title">{t('contact.title')}</h2>
+    </div>
+    <div class="contact__actions" data-contact-actions>
+      <a class="btn btn--primary" href={`mailto:${site.email}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        {t('contact.email')}
+      </a>
+      <DiscordButton />
+      <a class="btn btn--ghost" href={site.github} rel="noopener" target="_blank">
+        <span class="gh" aria-hidden="true"><img src="/media/icons/github.svg" alt="" width="20" height="20" /></span>
+        GitHub
+      </a>
+    </div>
+    <Plane />
+  </div>
+</section>
+
+<script>
+  // The plane revs while a contact button has the pointer or the focus, and takes off when one is pressed.
+  const section = document.querySelector<HTMLElement>('.contact');
+  const actions = section?.querySelector<HTMLElement>('[data-contact-actions]');
+  const plane = section?.querySelector<HTMLElement>('[data-plane]');
+  if (section && actions && plane) {
+    const ready = (on: boolean) => section.classList.toggle('is-ready', on);
+    actions.addEventListener('pointerover', (e) => ready(!!(e.target as Element).closest('.btn')));
+    actions.addEventListener('pointerleave', () => ready(false));
+    actions.addEventListener('focusin', () => ready(true));
+    actions.addEventListener('focusout', () => ready(false));
+    actions.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('.btn') || section.classList.contains('is-takeoff')) return;
+      section.classList.add('is-takeoff');
+    });
+    // back on the runway a moment after it has flown off
+    plane.addEventListener('animationend', (e) => {
+      if (e.animationName.includes('takeoff')) setTimeout(() => section.classList.remove('is-takeoff', 'is-ready'), 900);
+    });
+  }
+</script>
+
+<style>
+  .contact__box {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    padding: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px) calc(clamp(32px, 5vw, 56px) + 56px); border-radius: var(--radius-lg);
+    background: radial-gradient(120% 140% at 100% 0%, rgb(217 70 239 / 0.22), transparent 55%), var(--card);
+    border: 1px solid var(--line-strong);
+  }
+  .contact h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); margin-top: 12px; }
+  .contact__actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; }
+  .gh { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+  .gh img { width: 18px; height: 18px; }
+  @media (max-width: 560px) { .contact__actions > * { flex: 1 1 100%; } }
+</style>

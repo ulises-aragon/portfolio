@@ -1,0 +1,51 @@
+---
+// "Discord" with its logo. A click (or Enter/Space) copies the username and shows it in a small popover.
+import { site } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
+interface Props { variant?: 'ghost' | 'primary' }
+const { variant = 'ghost' } = Astro.props;
+---
+<span class="discord" data-discord={site.discord} data-hint={t('contact.copyHint')} data-copied={t('contact.copied')} data-fail={t('contact.copyFail')}>
+  <button class={`btn btn--${variant}`} type="button" aria-describedby="discord-tip" aria-label={`${t('contact.discordCopy')} ${site.discord}`}>
+    <img src="/media/icons/discord.svg" alt="" width="20" height="20" />
+    Discord
+  </button>
+  <span class="discord__tip" id="discord-tip" role="status" aria-live="polite">
+    <span class="discord__user">@{site.discord}</span>
+    <span class="discord__state" data-state>{t('contact.copyHint')}</span>
+  </span>
+</span>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-discord]')) {
+    const user = root.dataset.discord!;
+    const btn = root.querySelector('button')!;
+    const state = root.querySelector<HTMLElement>('[data-state]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      let copied = false;
+      try { await navigator.clipboard.writeText(user); copied = true; } catch { /* the name stays visible to copy by hand */ }
+      state.textContent = (copied ? root.dataset.copied : root.dataset.fail)!;
+      root.classList.add('is-open');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { root.classList.remove('is-open'); state.textContent = root.dataset.hint!; }, 2600);
+    });
+  }
+</script>
+
+<style>
+  .discord { position: relative; display: inline-flex; }
+  .discord > .btn { flex: 1; }
+  .discord__tip {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 4px; z-index: 5;
+    display: grid; gap: 2px; justify-items: center; white-space: nowrap;
+    padding: 10px 14px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line-strong);
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6);
+    opacity: 0; pointer-events: none; transition: opacity var(--t-fast) var(--ease), translate var(--t-fast) var(--ease);
+  }
+  .discord__tip::after { content: ''; position: absolute; left: 50%; top: 100%; width: 10px; height: 10px; translate: -50% -5px; rotate: 45deg; background: var(--card-2); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .discord__user { font: 500 0.9375rem/1.3 var(--font-mono); color: var(--fg); user-select: all; }
+  .discord__state { font-size: 0.8125rem; color: var(--accent); }
+  .discord:hover .discord__tip, .discord:focus-within .discord__tip, .discord.is-open .discord__tip { opacity: 1; translate: -50% 0; pointer-events: auto; }
+</style>
