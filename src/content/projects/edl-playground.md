@@ -9,16 +9,65 @@ tags: [Rust, Bevy, egui, Physics]
 repo: https://github.com/ulises-aragon/edl-playground
 order: 1
 hue: 200
-# hidden until the repo is public: delete this line to publish the page
 media:
-  - src: edl-playground/earth.webp
-    alt: "The playground on Earth with the parachute just opened: the planet and vehicle settings on the left, live telemetry and the pass/fail limits on the right, the timeline and an altitude-versus-speed plot below"
-    caption: Earth, just after the parachute opened
+  - src: edl-playground/gameplay.mp4
+    alt: "A full landing on Earth with Atlas: entry at hypersonic speed, the parachute opening, the heat shield and backshell coming off, then the engines lowering the lander to touchdown"
+    caption: "A full landing on Earth"
+    poster: edl-playground/gameplay.webp
     width: 1600
-    height: 960
+    height: 850
+  - src: edl-playground/realtime.mp4
+    alt: "Dragging the vehicle's sliders re-simulates the whole fleet at once, and the scores in the decision sheet change as the slider moves"
+    caption: "Every change re-simulates all five vehicles"
+    poster: edl-playground/realtime.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/planets.mp4
+    alt: "Switching planets in the dropdown: Earth's blue sky, Titan's orange haze and the red ground of Mars"
+    caption: "Switching planets"
+    poster: edl-playground/planets.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/vehicles.mp4
+    alt: "Switching between the five vehicles, each with its own mass, shield, canopy and engines"
+    caption: "The five vehicles"
+    poster: edl-playground/vehicles.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/touchdown.mp4
+    alt: "Atlas lowers itself onto Kepler-452b on its engines and touches down at 0.75 m/s"
+    caption: "Touchdown on Kepler-452b"
+    poster: edl-playground/touchdown.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/overview.mp4
+    alt: "The overview camera shows Manta's whole trajectory around the curve of the Earth while the time scrubber moves through the flight"
+    caption: "Overview and scrubbing through the flight"
+    poster: edl-playground/overview.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/crash-earth.mp4
+    alt: "Huygens fires its engines over Earth, but they're too weak to stop the fall and it hits the ground at 118 m/s"
+    caption: "Huygens crashes on Earth"
+    poster: edl-playground/crash-earth.webp
+    loop: true
+    width: 1280
+    height: 680
+  - src: edl-playground/crash-venus.mp4
+    alt: "Manta runs out of propellant in Venus's thick air and touches down at 7 m/s, too fast to count as a landing"
+    caption: "Manta runs out of fuel on Venus"
+    poster: edl-playground/crash-venus.webp
+    loop: true
+    width: 1280
+    height: 680
   - src: edl-playground/titan.webp
     alt: "The Huygens probe hangs under its parachute over Titan's orange haze, with the decision sheet showing it as the lightest vehicle that passes every limit"
-    caption: Titan, where Huygens wins the decision sheet
+    caption: "Titan, where Huygens wins the decision sheet"
     width: 1600
     height: 960
 ---
