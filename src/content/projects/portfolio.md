@@ -7,7 +7,7 @@ cover: /media/work/portfolio.webp
 coverAlt: "The portfolio's hero: the heading and a typing terminal line beside a planet with the rat in it, orbited by skill icons"
 tags: [Astro, TypeScript, CSS, Cloudflare]
 repo: https://github.com/ulises-aragon/portfolio
-order: 1
+order: 2
 hue: 300
 ---
 
