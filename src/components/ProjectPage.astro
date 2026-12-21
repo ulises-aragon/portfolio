@@ -37,9 +37,10 @@ const gallery = lead ? allMedia.slice(1) : allMedia;
       <h1>{p.data.title}</h1>
       <p class="project__summary">{p.data.summary}</p>
       {p.data.tags.length > 0 && <ul class="project__tags" aria-label={t('work.tags')}>{p.data.tags.map((t) => <li>{t}</li>)}</ul>}
-      {(p.data.video || p.data.repo || p.data.live) && (
+      {(p.data.video || p.data.repo || p.data.live || p.data.download) && (
         <div class="project__links">
-          {p.data.live && <a class="btn btn--primary" href={p.data.live} rel="noopener" target="_blank">{t('work.open')}</a>}
+          {p.data.download && <a class="btn btn--primary" href={p.data.download} rel="noopener" target="_blank">{t('work.download')}</a>}
+          {p.data.live && <a class={`btn ${p.data.download ? 'btn--ghost' : 'btn--primary'}`} href={p.data.live} rel="noopener" target="_blank">{t('work.open')}</a>}
           {p.data.video && <a class="btn btn--ghost" href={p.data.video} rel="noopener" target="_blank">{t('work.watch')}</a>}
           {p.data.repo && <a class="btn btn--ghost" href={p.data.repo} rel="noopener" target="_blank">{t('work.code')}</a>}
         </div>

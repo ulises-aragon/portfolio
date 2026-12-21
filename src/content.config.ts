@@ -52,6 +52,8 @@ const projects = defineCollection({
       .default([]),
     repo: z.url().optional(),
     live: z.url().optional(),
+    // a page of builds to download, usually the repo's latest GitHub release
+    download: z.url().optional(),
     // true: the card links straight to `repo` (or `live`) instead of a project page
     external: z.boolean().default(false),
     // lower numbers come first inside their tab

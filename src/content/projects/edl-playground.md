@@ -7,6 +7,7 @@ cover: /media/work/edl-playground.webp
 coverAlt: "A capsule descends under an orange parachute through Earth's blue sky, its trajectory traced behind it"
 tags: [Rust, Bevy, egui, Physics]
 repo: https://github.com/ulises-aragon/edl-playground
+download: https://github.com/ulises-aragon/edl-playground/releases/latest
 order: 1
 hue: 200
 media:

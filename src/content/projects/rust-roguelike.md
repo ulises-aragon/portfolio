@@ -7,7 +7,7 @@ cover: /media/work/rust-roguelike.webp
 coverAlt: The player explores a procedurally generated dungeon floor, with the health bar and message log under the map
 tags: [Rust, libtcod, Game dev]
 repo: https://github.com/ulises-aragon/rust-roguelike
-live: https://github.com/ulises-aragon/rust-roguelike/releases/latest
+download: https://github.com/ulises-aragon/rust-roguelike/releases/latest
 order: 0
 media:
   - src: rust-roguelike/gameplay.mp4

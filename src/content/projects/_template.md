@@ -25,6 +25,7 @@ media:                   # optional clips, screenshots and GIFs; paths without a
     loop: true                          # silent, plays like a GIF while on screen
 repo: https://github.com/ulises-aragon/my-project   # optional
 live: https://example.com              # optional
+download: https://github.com/you/repo/releases/latest   # optional: a Download button
 external: false          # true: the card opens `repo`/`live` directly, with no project page
 order: 10                # lower comes first in its tab
 hue: 300                 # optional colour of the drawn planet when there is no cover
