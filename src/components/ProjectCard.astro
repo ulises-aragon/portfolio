@@ -7,11 +7,15 @@ const { project: p } = Astro.props;
 const external = isExternal(p);
 ---
 <li class="card">
-  <a class="card__link" href={workHref(p)} {...(external ? { rel: 'noopener', target: '_blank' } : {})}>
+  <a class="card__link" href={workHref(p, Astro.currentLocale)} {...(external ? { rel: 'noopener', target: '_blank' } : {})}>
     <div class="card__media" style={`--hue: ${p.data.hue ?? 300}`}>
       {p.data.cover
         ? <img src={p.data.cover.replace('.webp', '-800.webp')} alt={p.data.coverAlt ?? ''} width="800" height="450" loading="lazy" decoding="async" />
-        : <span class="card__planet" aria-hidden="true"><span>{p.data.title.slice(0, 1).toUpperCase()}</span></span>}
+        : (
+          <span class="card__placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><circle cx="9" cy="9.5" r="1.8" /><path d="m3.5 17.5 5.2-5.2a1.6 1.6 0 0 1 2.2 0l2.6 2.6 1.6-1.6a1.6 1.6 0 0 1 2.2 0l3.2 3.2" /></svg>
+          </span>
+        )}
     </div>
     <div class="card__body">
       <p class="card__kind">{p.data.kind === 'showcase' ? t('work.showcase') : t('work.project')}</p>
@@ -42,15 +46,13 @@ const external = isExternal(p);
   .card__media { aspect-ratio: 16 / 9; overflow: hidden; background: radial-gradient(120% 90% at 20% 0%, hsl(var(--hue) 60% 22%), var(--card-2) 60%); }
   .card__media img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--ease); }
   .card__link:hover .card__media img { scale: 1.04; }
-  .card__planet { display: grid; place-items: center; height: 100%; }
-  .card__planet span {
-    display: grid; place-items: center; width: 34%; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, hsl(var(--hue) 90% 82%), hsl(var(--hue) 75% 52%) 45%, hsl(var(--hue) 70% 16%));
-    box-shadow: 0 0 40px hsl(var(--hue) 80% 50% / 0.35), inset -10px -12px 22px rgb(10 7 18 / 0.6);
-    font: 600 clamp(1.5rem, 3vw, 2.25rem)/1 var(--font-sans); color: rgb(255 255 255 / 0.92); text-shadow: 0 1px 8px rgb(0 0 0 / 0.4);
-    transition: scale 600ms var(--ease);
+  /* the placeholder for a project with no cover: the usual picture icon, tinted by the project's hue */
+  .card__placeholder { display: grid; place-items: center; height: 100%; }
+  .card__placeholder svg {
+    width: 22%; aspect-ratio: 1; fill: none; stroke: hsl(var(--hue) 70% 80% / 0.55); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+    transition: scale 600ms var(--ease), stroke var(--t-med) var(--ease);
   }
-  .card__link:hover .card__planet span { scale: 1.08; }
+  .card__link:hover .card__placeholder svg { scale: 1.08; stroke: hsl(var(--hue) 80% 85% / 0.8); }
   .card__body { display: grid; gap: 8px; padding: 20px 56px 22px 22px; }
   .card__kind { font: 500 0.75rem/1 var(--font-mono); color: var(--accent); letter-spacing: 0.05em; }
   .card__title { font-size: 1.1875rem; }

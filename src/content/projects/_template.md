@@ -11,6 +11,18 @@ tags: [Java, Spring]
 video: https://youtu.be/VIDEO_ID       # optional: YouTube link (button, or the player when there is no videoFile)
 videoFile: /media/video/my-project.mp4 # optional: your own video in public/media/video/ (25 MiB max) or a full R2 link
 videoCaptions: /media/video/my-project.vtt  # optional subtitles for videoFile
+media:                   # optional clips, screenshots and GIFs; paths without a leading / are in the R2 bucket
+  - src: my-project/gameplay.mp4        # -> https://media.ulisesaragon.dev/my-project/gameplay.mp4
+    alt: What the clip shows
+    caption: Gameplay                   # optional
+    poster: my-project/gameplay.webp    # optional still shown before it plays
+    width: 1280                         # optional, keeps the space before it loads
+    height: 720
+  - src: my-project/shot.webp
+    alt: What the screenshot shows
+  - src: my-project/loop.mp4
+    alt: What the loop shows
+    loop: true                          # silent, plays like a GIF while on screen
 repo: https://github.com/ulises-aragon/my-project   # optional
 live: https://example.com              # optional
 external: false          # true: the card opens `repo`/`live` directly, with no project page

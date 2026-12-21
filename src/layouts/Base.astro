@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
-import { useTranslations, defaultLang } from '../i18n/ui';
+import { useTranslations, defaultLang, alternatePath } from '../i18n/ui';
 const lang = Astro.currentLocale ?? defaultLang;
 const t = useTranslations(lang);
 
@@ -14,6 +14,11 @@ interface Props {
 }
 const { title, description, image = '/share.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url);
+// every page has a twin in the other language; the 404 page has none
+const isNotFound = Astro.url.pathname.startsWith('/404');
+const twin = alternatePath(Astro.url.pathname);
+const enPath = lang === 'en' ? Astro.url.pathname : twin.path;
+const esPath = lang === 'es' ? Astro.url.pathname : twin.path;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -23,6 +28,10 @@ const canonical = new URL(Astro.url.pathname, site.url);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {!isNotFound && <link rel="alternate" hreflang="en" href={new URL(enPath, site.url)} />}
+  {!isNotFound && <link rel="alternate" hreflang="es" href={new URL(esPath, site.url)} />}
+  {!isNotFound && <link rel="alternate" hreflang="x-default" href={new URL(enPath, site.url)} />}
+  <meta property="og:locale" content={lang === 'es' ? 'es_SV' : 'en_US'} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />

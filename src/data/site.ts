@@ -4,11 +4,12 @@ export const site = {
   email: 'ulises@ulisesaragon.dev',
   discord: 'ulisesaragon',
   github: 'https://github.com/ulises-aragon',
+  media: 'https://media.ulisesaragon.dev',
 };
 
-export const heroPlanet: { image: string | null; alt: string } = {
-  image: null,
-  alt: '',
+export const heroPlanet: { image: string | null; video?: string } = {
+  image: '/media/rat.webp',
+  video: '/media/rat.mp4',
 };
 
 export type Skill = {

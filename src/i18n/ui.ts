@@ -16,14 +16,17 @@ export const ui = {
     'nav.home': 'home',
     'skip': 'Skip to content',
     'hero.role': 'Programmer and software engineer',
-    'hero.lead': 'I write solutions for you.',
+    'hero.hi': "Hi, I'm Ulises ✈️🐀",
+    'hero.lead': 'I build Roblox game systems, backends, fun projects and anything else!',
+    'hero.jokes': 'claude, make no mistakes|🐀🐀🐀🐀🐀🐀🐀|it works on my machine|git push --force (sorry)|// TODO: fix later|99 little bugs in the code...|still trying to exit vim',
+    'hero.ratAlt': 'A pet rat typing on a keyboard in front of a monitor full of code',
     'hero.work': 'See my work',
     'hero.contact': 'Contact me',
     'hero.skills': 'Skills orbiting the planet',
     'motion.pause': 'Pause',
     'motion.play': 'Play',
-    'motion.pauseOrbit': 'Pause the orbit',
-    'motion.playOrbit': 'Play the orbit',
+    'motion.pauseOrbit': 'Pause the animations',
+    'motion.playOrbit': 'Play the animations',
     'work.eyebrow': 'Work',
     'work.title': 'Projects and showcases',
     'work.tabs': 'Kinds of work',
@@ -36,10 +39,12 @@ export const ui = {
     'work.code': 'View the code',
     'work.open': 'Open the project',
     'work.play': 'Play the video',
+    'work.media': 'Clips and screenshots',
     'about.eyebrow': 'About',
-    'about.title': 'Software engineering student, building since 2020',
-    'about.p1': "I'm Ulises Aragon, from El Salvador. I'm studying for a Bachelor of Engineering in Software Development.",
-    'about.p2': "I'm passionate about technology, software and science, I'm always discovering new things and teaching myself new skills, my goal is to be at the vanguard of the IT scheme.",
+    'about.title': 'Engineering student, making games since 2020, developing since forever',
+    'about.p1': "I'm from Santa Ana, El Salvador, and I study Software Development Engineering at the Universidad Católica de El Salvador. It started with my passion for games and computer programs.",
+    'about.p2': "Since 2022 I've delivered more than 25 Roblox commissions: guns, abilities, inventories and AI that fights back are some of the projects I can share with you here. I write backends in Spring Boot and .NET and I'm always learning new technologies! If you like my work feel free to contact me.",
+    'about.p3': "AI enthusiast. I'm still trying to exit vim.",
     'skills.eyebrow': 'Skills',
     'skills.title': 'Tools and languages',
     'skills.lead': 'Web apps in TypeScript and React, backends in Java with Spring Boot and .NET, Android apps with Firebase, data in SQL, and game systems in Luau.',
@@ -47,10 +52,18 @@ export const ui = {
     'contact.eyebrow': 'Contact',
     'contact.title': 'Tell me what you need built',
     'contact.email': 'Email me',
+    'cv.file': '/cv/ulises-aragon-resume.pdf',
+    'cv.button': 'Résumé (PDF)',
+    'cv.link': 'Read my résumé (PDF)',
     'contact.discordCopy': 'Discord: copy username',
     'contact.copyHint': 'Click to copy',
     'contact.copied': 'Copied',
     'contact.copyFail': 'Select to copy',
+    'footer.top': 'Back to top',
+    'footer.victory': 'Victoryyyy.',
+    'footer.ratCredit': 'Rat icon by',
+    'lang.switch': 'Español',
+    'lang.switchLabel': 'Ver esta página en español',
   },
   es: {
     'meta.title': 'Ulises Aragón: programador e ingeniero de software',
@@ -65,14 +78,17 @@ export const ui = {
     'nav.home': 'inicio',
     'skip': 'Ir al contenido',
     'hero.role': 'Programador e ingeniero de software',
-    'hero.lead': 'Escribo soluciones para ti.',
+    'hero.hi': '¡Hola, soy Ulises! ✈️🐀',
+    'hero.lead': '¡Construyo sistemas para juegos de Roblox, sistemas backends, proyectos divertidos y lo que sea que se te ocurra!',
+    'hero.jokes': 'claude, make no mistakes|🐀🐀🐀🐀🐀🐀🐀|en mi compu si compilaba|git push --force (srry)|// TODO: arreglar luego|99 warnings en el código...|todavía buscando como salir de vim',
+    'hero.ratAlt': 'Una rata mascota tecleando frente a un monitor lleno de código',
     'hero.work': 'Ver mi trabajo',
     'hero.contact': 'Contáctame',
     'hero.skills': 'Habilidades en órbita alrededor del planeta',
     'motion.pause': 'Pausar',
     'motion.play': 'Reanudar',
-    'motion.pauseOrbit': 'Pausar la órbita',
-    'motion.playOrbit': 'Reanudar la órbita',
+    'motion.pauseOrbit': 'Pausar las animaciones',
+    'motion.playOrbit': 'Reanudar las animaciones',
     'work.eyebrow': 'Trabajo',
     'work.title': 'Proyectos y muestras',
     'work.tabs': 'Tipos de trabajo',
@@ -85,10 +101,12 @@ export const ui = {
     'work.code': 'Ver el código',
     'work.open': 'Abrir el proyecto',
     'work.play': 'Reproducir el video',
+    'work.media': 'Clips y capturas',
     'about.eyebrow': 'Sobre mí',
-    'about.title': 'Estudiante de ingeniería de software, programando desde 2020',
-    'about.p1': 'Soy Ulises Aragón, de Santa Ana, El Salvador. Estudio Ingeniería en Desarrollo de Software en la Universidad Católica de El Salvador, después de un bachillerato técnico vocacional en Infraestructura Tecnológica y Servicios Informáticos.',
-    'about.p2': 'Desarrollo aplicaciones web, móviles y de backend, y desde 2022 he entregado más de 25 encargos en Roblox. Trabajo solo o en equipo, y busco un puesto estable en TI. Los encargos empiezan en $20 USD, por PayPal o transferencia bancaria.',
+    'about.title': 'Estudiante de ingeniería, haciendo juegos desde 2020 y programando desde siempre',
+    'about.p1': 'Soy de Santa Ana, El Salvador, y estudio Ingeniería en Desarrollo de Software en la Universidad Católica de El Salvador. Todo empezó con mi increible pasión por los videojuegos y los programas de computadora.',
+    'about.p2': 'Desde 2022 he entregado más de 25 comisiones en Roblox: armas, habilidades, inventarios e IA que se defiende son algunos de los proyectos que puedo compartir contigo aquí. Escribo backends en Spring Boot y .NET, ¡y siempre estoy aprendiendo nuevas tecnologías! Si te gusta mi trabajo, no dudes en contactarme.',
+    'about.p3': 'Entusiasta de la IA. Sigo intentando salir de vim.',
     'skills.eyebrow': 'Habilidades',
     'skills.title': 'Herramientas y lenguajes',
     'skills.lead': 'Aplicaciones web con TypeScript y React, backends en Java con Spring Boot y .NET, apps Android con Firebase, datos en SQL y sistemas de juego en Luau.',
@@ -96,16 +114,34 @@ export const ui = {
     'contact.eyebrow': 'Contacto',
     'contact.title': 'Cuéntame qué necesitas construir',
     'contact.email': 'Escríbeme',
+    'cv.file': '/cv/ulises-aragon-cv.pdf',
+    'cv.button': 'CV (PDF)',
+    'cv.link': 'Ver mi CV (PDF)',
     'contact.discordCopy': 'Discord: copiar usuario',
     'contact.copyHint': 'Clic para copiar',
     'contact.copied': 'Copiado',
     'contact.copyFail': 'Selecciona para copiar',
+    'footer.top': 'Volver arriba',
+    'footer.victory': 'Victoryyyy.',
+    'footer.ratCredit': 'Ícono de rata de',
+    'lang.switch': 'English',
+    'lang.switchLabel': 'View this page in English',
   },
 } as const;
 
 export type UiKey = keyof (typeof ui)['en'];
 
-/** t('nav.work') in the page's language, falling back to English. */
+export const langOf = (lang: string | undefined): Lang => (lang && lang in ui ? lang : defaultLang) as Lang;
+
+export function localePath(lang: string | undefined, path: string) {
+  return langOf(lang) === 'es' ? `/es${path}` : path; // '/' -> '/es/', '/#work' -> '/es/#work', '/work/x/' -> '/es/work/x/'
+}
+
+export function alternatePath(pathname: string): { lang: Lang; path: string } {
+  if (pathname === '/es' || pathname.startsWith('/es/')) return { lang: 'en', path: pathname.slice(3) || '/' };
+  return { lang: 'es', path: `/es${pathname}` };
+}
+
 export function useTranslations(lang: string | undefined) {
   const l = (lang && lang in ui ? lang : defaultLang) as Lang;
   return (key: UiKey): string => ui[l][key] ?? ui[defaultLang][key];

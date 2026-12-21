@@ -1,4 +1,4 @@
 [
-  { "id": "software", "label": "Software", "order": 1 },
-  { "id": "roblox", "label": "Roblox development", "order": 2 }
+  { "id": "software", "label": "Software", "labelEs": "Software", "order": 1 },
+  { "id": "roblox", "label": "Roblox development", "labelEs": "Desarrollo en Roblox", "order": 2 }
 ]

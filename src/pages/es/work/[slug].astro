@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../../components/ProjectPage.astro';
+import { isExternal } from '../../../lib/work';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft && !isExternal(p));
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+---
+<ProjectPage project={Astro.props.project} />

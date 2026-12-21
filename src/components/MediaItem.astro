@@ -1,0 +1,26 @@
+---
+// One clip, screenshot or GIF from a project's `media` list (already resolved by projectMedia()).
+import type { projectMedia } from '../lib/work';
+
+interface Props {
+  m: ReturnType<typeof projectMedia>[number];
+  // the lead item at the top of the page loads straight away; gallery items wait until they are near the screen
+  eager?: boolean;
+}
+
+const { m, eager = false } = Astro.props;
+---
+
+{m.isVideo ? (
+  m.loop ? (
+    <video class="media__item" data-loop muted loop playsinline preload={eager ? 'auto' : 'metadata'} poster={m.poster} width={m.width} height={m.height} aria-label={m.alt}>
+      <source src={m.src} type={m.mime} />
+    </video>
+  ) : (
+    <video class="media__item" controls playsinline preload={m.poster ? 'none' : 'metadata'} poster={m.poster} width={m.width} height={m.height} aria-label={m.alt}>
+      <source src={m.src} type={m.mime} />
+    </video>
+  )
+) : (
+  <img class="media__item" src={m.src} alt={m.alt} width={m.width} height={m.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+)}

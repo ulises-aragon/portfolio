@@ -3,7 +3,7 @@ import ProjectCard from './ProjectCard.astro';
 import { getWorkByTab } from '../lib/work';
 import { useTranslations } from '../i18n/ui';
 const t = useTranslations(Astro.currentLocale);
-const tabs = await getWorkByTab();
+const tabs = await getWorkByTab(Astro.currentLocale);
 ---
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">

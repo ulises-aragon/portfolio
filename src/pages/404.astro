@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found: ${site.name}`} description="This page doesn't exist. Head back to Ulises Aragon's portfolio.">
+  <section class="lost wrap" aria-labelledby="lost-title">
+    <div class="lost__planet">
+      <video src="/media/rat.mp4" poster="/media/rat.webp" muted loop playsinline autoplay preload="auto" width="400" height="400" aria-label="A pet rat typing on a keyboard, still looking for the page" data-lost-video></video>
+    </div>
+    <p class="eyebrow">404</p>
+    <h1 id="lost-title">This page drifted out of orbit</h1>
+    <p class="lost__lead">The rat searched every folder and couldn't find it. The link may be old, or the address has a typo.</p>
+    <p class="lost__term" aria-hidden="true"><span class="lost__prompt">~/ulises $</span> find . -name "this-page" <span class="lost__out">→ 0 results</span></p>
+    <div class="lost__actions">
+      <a class="btn btn--primary" href="/">Back to home</a>
+      <a class="btn btn--ghost" href="/#work">See my work</a>
+    </div>
+    <p class="lost__es"><a class="link" href="/es/" lang="es">Volver al inicio en español</a></p>
+  </section>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-lost-video]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => { if (!video) return; if (still.matches) video.pause(); else video.play().catch(() => {}); };
+  sync();
+  still.addEventListener('change', sync);
+</script>
+
+<style>
+  .lost { min-height: calc(100svh - var(--nav-h) - 110px); display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding-block: 56px; }
+  .lost__planet {
+    width: clamp(150px, 22vw, 210px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 12px;
+    border: 3px solid rgb(240 171 252 / 0.7); background: #1a1028;
+    box-shadow: 0 0 60px rgb(217 70 239 / 0.35);
+  }
+  .lost__planet video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); transform-origin: 36% 74%; }
+  .lost h1 { font-size: clamp(2rem, 5vw, 3.25rem); max-width: 16ch; }
+  .lost__lead { font-size: 1.125rem; color: var(--muted); max-width: 48ch; }
+  .lost__term {
+    display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 8px 14px; border-radius: 10px;
+    background: rgb(23 17 40 / 0.72); border: 1px solid var(--line-strong); font: 500 0.9375rem/1.4 var(--font-mono);
+  }
+  .lost__prompt, .lost__out { color: var(--accent); }
+  .lost__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+  .lost__es { font-size: 0.9375rem; color: var(--muted); }
+  .lost__es a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 480px) { .lost__actions .btn { flex: 1 1 100%; } }
+</style>

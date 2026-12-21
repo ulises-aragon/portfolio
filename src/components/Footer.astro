@@ -1,9 +1,22 @@
 ---
+import RatMark from './RatMark.astro';
 import { site } from '../data/site';
+import { useTranslations } from '../i18n/ui';
+const t = useTranslations(Astro.currentLocale);
 ---
 <footer class="footer">
   <div class="wrap footer__bar">
-    <p>&copy; {new Date().getFullYear()} {site.name}</p>
+    <div class="footer__who">
+      <p class="footer__name"><RatMark class="footer__rat" />&copy; {new Date().getFullYear()} {site.name}</p>
+      <p class="footer__credit">{t('footer.ratCredit')} <a href="https://github.com/joypixels/emojione" rel="noopener" target="_blank">EmojiOne</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" target="_blank">CC BY 4.0</a></p>
+    </div>
+    <a class="victory" href="#top">
+      <picture>
+        <source srcset="/media/subaru-still.webp" media="(prefers-reduced-motion: reduce)" />
+        <img src="/media/subaru.webp" alt="" width="54" height="96" loading="lazy" decoding="async" />
+      </picture>
+      <span>{t('footer.victory')}<span class="sr-only"> {t('footer.top')}</span></span>
+    </a>
     <ul class="footer__links">
       <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
       <li><a href={`mailto:${site.email}`}>Email</a></li>
@@ -15,6 +28,18 @@ import { site } from '../data/site';
   .footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.9375rem; }
   .footer__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .footer__links { display: flex; gap: 20px; }
+  .footer__name { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .footer__name :global(.footer__rat) { width: 22px; height: 22px; color: var(--accent); }
+  .footer__credit { margin-top: 4px; font-size: 0.8125rem; opacity: 0.8; }
+  .footer__credit a { color: inherit; text-underline-offset: 3px; }
+  .footer__credit a:hover { color: var(--fg); }
   .footer__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color var(--t-fast) var(--ease); }
   .footer__links a:hover { color: var(--fg); }
+  /* Subaru points the way back up */
+  .victory { display: inline-flex; align-items: flex-end; gap: 10px; min-height: 44px; text-decoration: none; color: var(--muted); font: 500 0.9375rem/1 var(--font-mono); transition: color var(--t-fast) var(--ease); }
+  .victory img { height: 96px; width: auto; transition: translate var(--t-med) var(--ease); }
+  .victory > span { padding-bottom: 10px; }
+  .victory:hover { color: var(--accent); }
+  .victory:hover img { translate: 0 -6px; }
+  @media (max-width: 560px) { .footer__bar { justify-content: center; text-align: center; } }
 </style>

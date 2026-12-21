@@ -4,6 +4,8 @@ import { useTranslations } from '../i18n/ui';
 const t = useTranslations(Astro.currentLocale);
 
 // The small planets: the skills marked `orbit: true`, three to a ring; each ring turns at its own speed.
+const jokes = t('hero.jokes').split('|');
+
 const orbiting = skills.filter((s) => s.orbit).slice(0, 12);
 const rings = [0.3, 0.4, 0.49];        // radius as a share of the scene's width
 const speeds = [30, 42, 56];           // seconds per turn
@@ -21,9 +23,14 @@ const planets = orbiting.map((skill, i) => {
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="eyebrow">Ulises Aragon</p>
+      <p class="eyebrow">{t('hero.hi')}</p>
       <h1 id="hero-title">{t('hero.role')}</h1>
       <p class="hero__lead">{t('hero.lead')}</p>
+      <p class="term" data-typer={JSON.stringify(jokes)}>
+        <span class="term__prompt" aria-hidden="true">~/ulises $</span>
+        <span class="term__line" aria-hidden="true">{jokes[0]}</span><span class="term__caret" aria-hidden="true"></span>
+        <span class="sr-only">{jokes.join('. ')}</span>
+      </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#work">{t('hero.work')}</a>
         <a class="btn btn--ghost" href="#contact">{t('hero.contact')}</a>
@@ -36,9 +43,11 @@ const planets = orbiting.map((skill, i) => {
         <div class="orbit__plane">
           {rings.map((r) => <span class="orbit__ring" style={`--r: ${r}`} aria-hidden="true" />)}
           <div class="orbit__core">
-            {heroPlanet.image
-              ? <img src={heroPlanet.image} alt={heroPlanet.alt} />
-              : <span class="orbit__core-surface" aria-hidden="true" />}
+            {heroPlanet.video
+              ? <video class="orbit__core-media" src={heroPlanet.video} poster={heroPlanet.image ?? undefined} muted loop playsinline autoplay preload="auto" width="400" height="400" aria-label={t('hero.ratAlt')} data-core-video></video>
+              : heroPlanet.image
+                ? <img class="orbit__core-media" src={heroPlanet.image} alt={t('hero.ratAlt')} />
+                : <span class="orbit__core-surface" aria-hidden="true" />}
           </div>
           <ul class="orbit__planets" aria-label={t('hero.skills')}>
             {planets.map(({ skill, style, size }) => (
@@ -65,14 +74,63 @@ const planets = orbiting.map((skill, i) => {
 </section>
 
 <script>
+  // One button pauses everything that moves in the hero: the orbit, the rat and the typing line.
+  // With reduced motion nothing starts: the orbit and the rat stand still and the first line shows as it is.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const orbit = hero?.querySelector<HTMLElement>('.orbit');
+  const video = hero?.querySelector<HTMLVideoElement>('[data-core-video]');
+  const term = hero?.querySelector<HTMLElement>('[data-typer]');
+  const line = term?.querySelector<HTMLElement>('.term__line');
+  let paused = false;
+
+  const syncVideo = () => {
+    if (!video) return;
+    if (paused || still.matches) video.pause();
+    else video.play().catch(() => {});
+  };
+
+  // the typing line: types a joke, waits, deletes it and moves to the next one
+  if (term && line) {
+    const jokes: string[] = JSON.parse(term.dataset.typer!);
+    let index = 0;
+    let shown = Array.from(jokes[0]).length;
+    let deleting = true;
+    let timer = 0;
+    const step = () => {
+      if (paused || still.matches) { timer = 0; return; }
+      const chars = Array.from(jokes[index]);
+      if (deleting) {
+        shown -= 1;
+        if (shown <= 0) { deleting = false; index = (index + 1) % jokes.length; shown = 0; }
+        line.textContent = Array.from(jokes[index]).slice(0, Math.max(shown, 0)).join('');
+        timer = window.setTimeout(step, deleting ? 28 : 260);
+      } else {
+        shown += 1;
+        line.textContent = chars.slice(0, shown).join('');
+        if (shown >= chars.length) { deleting = true; timer = window.setTimeout(step, 2200); }
+        else timer = window.setTimeout(step, 55 + Math.random() * 60);
+      }
+    };
+    const resume = () => { if (!timer && !paused && !still.matches) timer = window.setTimeout(step, 2200); };
+    term.addEventListener('typer:resume', resume);
+    resume();
+    still.addEventListener('change', () => { if (still.matches) { line.textContent = jokes[0]; } resume(); });
+  }
+
   for (const btn of document.querySelectorAll<HTMLButtonElement>('.orbit__pause')) {
-    const orbit = btn.closest('.orbit')!;
     btn.addEventListener('click', () => {
-      const paused = orbit.classList.toggle('is-paused');
+      paused = !paused;
+      orbit?.classList.toggle('is-paused', paused);
+      term?.classList.toggle('is-paused', paused);
       btn.setAttribute('aria-pressed', String(paused));
       btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause)!);
+      syncVideo();
+      if (!paused) term?.dispatchEvent(new Event('typer:resume'));
     });
   }
+  syncVideo();
+  still.addEventListener('change', syncVideo);
 </script>
 
 <style>
@@ -81,6 +139,17 @@ const planets = orbiting.map((skill, i) => {
   .hero__text { display: grid; gap: 20px; position: relative; z-index: 2; }
   .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
   .hero__lead { font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--muted); }
+  /* the terminal line under the lead */
+  .term {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; width: fit-content; max-width: 100%;
+    padding: 8px 14px; border-radius: 10px; background: rgb(23 17 40 / 0.72); border: 1px solid var(--line-strong);
+    font: 500 0.9375rem/1.4 var(--font-mono); color: var(--fg); white-space: nowrap; overflow: hidden;
+  }
+  .term__prompt { color: var(--accent); flex: none; }
+  .term__line { overflow: hidden; text-overflow: clip; }
+  .term__caret { width: 9px; height: 1.15em; flex: none; margin-left: -6px; background: var(--accent); animation: caret 1s steps(1) infinite; }
+  .term.is-paused .term__caret { animation-play-state: paused; }
+  @keyframes caret { 50% { opacity: 0; } }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
   /* --- the orbit: a flat plane tilted back in 3D; planets turn in it and always face the viewer --- */
@@ -111,7 +180,12 @@ const planets = orbiting.map((skill, i) => {
   }
   /* the core's glow sits on a flat layer behind the 3D scene (shadows on 3D-transformed boxes draw as dark plates) */
   .orbit__glow { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgb(217 70 239 / 0.38), rgb(168 85 247 / 0.14) 45%, transparent 70%); pointer-events: none; }
-  .orbit__core img { width: 100%; height: 100%; object-fit: cover; }
+  .orbit__core { border: 3px solid rgb(240 171 252 / 0.7); box-sizing: border-box; background: #1a1028; }
+  /* zoomed in on the rat, which sits low and left in its video */
+  .orbit__core-media { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); transform-origin: 36% 74%; }
+  /* a soft magenta shade over the photo so the rat sits in the galaxy instead of on top of it */
+  .orbit__core::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.18), transparent 35%), radial-gradient(circle at 70% 80%, rgb(46 16 101 / 0.55), transparent 60%); }
   .orbit__core-surface {
     position: absolute; inset: 0; border-radius: 50%;
     background:
@@ -173,7 +247,7 @@ const planets = orbiting.map((skill, i) => {
     to { transform: translateX(calc(var(--size) * var(--r))) rotateZ(calc(-1 * var(--a) - 360deg)) rotateX(calc(-1 * var(--tilt-x))) rotateZ(calc(-1 * var(--tilt-z))); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .orbit__arm, .orbit__planet { animation: none; }
+    .orbit__arm, .orbit__planet, .term__caret { animation: none; }
     .orbit__pause { display: none; }
   }
 

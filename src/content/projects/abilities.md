@@ -6,8 +6,14 @@ summary: Nine combat abilities on one hotbar, from frost spikes to fire auras an
 cover: /media/work/abilities.webp
 coverAlt: A player casts a spell over a group of dummies, nine abilities on the hotbar
 tags: [Luau, Roblox, Combat]
-video: https://youtu.be/pPfUD2ZCti0
 order: 3
+media:
+  - src: abilities/gameplay.mp4
+    alt: "A tour of the nine combat abilities on the hotbar, used on practice dummies"
+    caption: "Gameplay"
+    poster: /media/work/abilities.webp
+    width: 854
+    height: 480
 ---
 
-A set of nine combat abilities bound to a hotbar, including frost spikes, a fire aura, a frost trail and ragdolls, tested on a crowd of dummies.
+A set of nine combat abilities bound to Roblox's hotbar and tools, including frost spikes, a fire aura, a frost trail and ragdolls, tested on a crowd of dummies.

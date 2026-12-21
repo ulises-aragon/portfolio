@@ -11,6 +11,8 @@ const t = useTranslations(Astro.currentLocale);
     <div class="about__text">
       <p>{t('about.p1')}</p>
       <p>{t('about.p2')}</p>
+      <p class="about__aside">{t('about.p3')}</p>
+      <p><a class="about__cv" href={t('cv.file')} target="_blank" rel="noopener" type="application/pdf">{t('cv.link')} <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 </section>
@@ -21,6 +23,11 @@ const t = useTranslations(Astro.currentLocale);
   .about__grid .section-head { margin-bottom: 0; }
   .about__text { display: grid; gap: 18px; font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
   .about__text p:first-child { color: var(--fg); }
+  .about__cv { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--accent); }
+  .about__cv:hover { color: var(--accent); }
+  .about__cv span { transition: transform var(--t-fast) var(--ease); }
+  .about__cv:hover span { transform: translateX(3px); }
+  .about__aside { font: 500 0.9375rem/1.5 var(--font-mono); color: var(--accent); }
   .about__langs { display: flex; align-items: center; gap: 10px; color: var(--fg); }
   .about__langs svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.6; }
   @media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } }
