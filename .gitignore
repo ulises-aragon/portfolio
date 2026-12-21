@@ -23,3 +23,7 @@ pnpm-debug.log*
 
 # Cloudflare
 .wrangler/
+
+# Design-kit tool: browser profiles, reports and screenshots
+.taste-skill/
+shots/
